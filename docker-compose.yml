@@ -1,0 +1,41 @@
+# Local development: the data stores only. Run the API, worker and web app
+# with `npm run dev` for fast reloads (see docs/SETUP_AND_DEPLOYMENT.md).
+name: mailflow-dev
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mailflow
+      MYSQL_USER: mailflow
+      MYSQL_PASSWORD: mailflow
+    command: ['--innodb-buffer-pool-size=256M']
+    ports: ['3306:3306']
+    volumes: [mysql-data:/var/lib/mysql]
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-uroot', '-proot']
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    # AOF persistence so delayed jobs survive a Redis restart;
+    # noeviction because BullMQ must never have its keys evicted.
+    command: ['redis-server', '--appendonly', 'yes', '--appendfsync', 'everysec', '--maxmemory-policy', 'noeviction']
+    ports: ['6379:6379']
+    volumes: [redis-data:/data]
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${ELASTIC_VERSION:-9.1.0}
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'false'
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports: ['9200:9200']
+    volumes: [es-data:/usr/share/elasticsearch/data]
+
+volumes:
+  mysql-data:
+  redis-data:
+  es-data:

@@ -1,0 +1,14 @@
+# One origin for everything: the browser only ever talks to https://APP_DOMAIN,
+# so session cookies are first-party and no CORS is needed.
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	@backend path /api/* /admin/queues /admin/queues/*
+	handle @backend {
+		reverse_proxy api:4000
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}
