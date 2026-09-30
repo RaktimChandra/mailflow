@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens taken from the provided Figma: white canvas, one green for actions,
+ * orange for "scheduled" time, neutral grey for "sent". Status colours are
+ * the only other hues and each one carries meaning.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-pixel: 'Silkscreen', ui-monospace, monospace;
+
+  --color-ink: #1c1c21;
+  --color-body: #3f3f46;
+  --color-muted: #71717a;
+  --color-faint: #a1a1aa;
+  --color-line: #e7e7ea;
+  --color-subtle: #f6f6f7;
+
+  --color-brand: #1f9d55;
+  --color-brand-strong: #17803f;
+  --color-brand-soft: #e8f6ee;
+  --color-brand-line: #b9e3c8;
+
+  --color-scheduled: #c2410c;
+  --color-scheduled-soft: #fff0e5;
+  --color-throttled: #a16207;
+  --color-throttled-soft: #fef6d8;
+  --color-sent: #52525b;
+  --color-sent-soft: #f1f1f2;
+  --color-failed: #b42318;
+  --color-failed-soft: #fdecea;
+  --color-star: #f5b301;
+
+  --radius-card: 16px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white font-sans text-ink;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  mark {
+    background: #fde68a;
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+}
+
+@utility field {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-faint transition-colors;
+  @apply focus:border-brand focus:ring-2 focus:ring-brand/15 focus:outline-none;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-strong;
+}
+@utility btn-outline {
+  @apply btn border border-brand text-brand hover:bg-brand-soft;
+}
+@utility btn-ghost {
+  @apply btn text-body hover:bg-subtle;
+}
+@utility icon-btn {
+  @apply inline-flex size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-subtle hover:text-ink;
+}
+
+/* Rich text inside the composer and the email detail view. */
+.prose-mail {
+  @apply text-[15px] leading-relaxed text-body;
+}
+.prose-mail p {
+  margin: 0 0 0.75em;
+}
+.prose-mail ul {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin: 0 0 0.75em;
+}
+.prose-mail ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+  margin: 0 0 0.75em;
+}
+.prose-mail blockquote {
+  border-left: 3px solid var(--color-line);
+  padding-left: 0.9em;
+  color: var(--color-muted);
+}
+.prose-mail h1 {
+  font-size: 1.4em;
+  font-weight: 600;
+  margin: 0 0 0.5em;
+}
+.prose-mail h2 {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin: 0 0 0.5em;
+}
+.prose-mail a {
+  color: var(--color-brand-strong);
+  text-decoration: underline;
+}
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--color-faint);
+  pointer-events: none;
+  height: 0;
+}
+.tiptap:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
