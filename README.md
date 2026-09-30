@@ -5,8 +5,9 @@ Schedule outreach emails to thousands of recipients, send them at a controlled p
 Built for the ReachInbox (Outbox Labs) full-stack assignment.
 
 - **Live app:** https://raktim-mailflow.duckdns.org
-- **Queue dashboard:** https://raktim-mailflow.duckdns.org/admin/queues (credentials shared in the submission form)
+- **Queue dashboard:** https://raktim-mailflow.duckdns.org/admin/queues (password-protected; credentials available on request)
 - **API reference:** https://raktim-mailflow.duckdns.org/api/docs
+- **Deployment:** single Hostinger VPS (Ubuntu 24.04) running Docker Compose behind Caddy with automatic HTTPS
 
 | Layer | Choice |
 | --- | --- |
