@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import { Logo } from '@/components/ui/Logo';
 import { LoginForm } from './LoginForm';
@@ -12,6 +13,10 @@ export default function LoginPage() {
       <Suspense>
         <LoginForm />
       </Suspense>
+      <nav aria-label="Legal" className="flex gap-5 text-xs text-muted">
+        <Link href="/privacy" className="hover:text-ink hover:underline">Privacy Policy</Link>
+        <Link href="/terms" className="hover:text-ink hover:underline">Terms of Service</Link>
+      </nav>
     </main>
   );
 }
