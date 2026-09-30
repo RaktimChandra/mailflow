@@ -4,9 +4,9 @@ Schedule outreach emails to thousands of recipients, send them at a controlled p
 
 Built for the ReachInbox (Outbox Labs) full-stack assignment.
 
-- **Live app:** https://YOUR_DOMAIN
-- **Queue dashboard:** https://YOUR_DOMAIN/admin/queues (credentials shared in the submission form)
-- **API reference:** https://YOUR_DOMAIN/api/docs
+- **Live app:** https://raktim-mailflow.duckdns.org
+- **Queue dashboard:** https://raktim-mailflow.duckdns.org/admin/queues (credentials shared in the submission form)
+- **API reference:** https://raktim-mailflow.duckdns.org/api/docs
 
 | Layer | Choice |
 | --- | --- |
