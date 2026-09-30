@@ -10,6 +10,7 @@ x-app-env: &app-env
   DATABASE_URL: mysql://mailflow:${MYSQL_PASSWORD}@mysql:3306/mailflow
   REDIS_URL: redis://redis:6379
   ELASTICSEARCH_URL: http://elasticsearch:9200
+  ETHEREAL_CACHE: 'false'
 
 services:
   caddy:
