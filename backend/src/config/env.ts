@@ -51,7 +51,7 @@ const schema = z.object({
     .default('[]')
     .transform((raw, ctx) => {
       try {
-        return z.array(senderSchema).parse(JSON.parse(raw));
+        return z.array(senderSchema).parse(JSON.parse(raw.trim() || '[]'));
       } catch (err) {
         ctx.addIssue({ code: 'custom', message: `SMTP_SENDERS is not a valid sender list: ${(err as Error).message}` });
         return z.NEVER;
