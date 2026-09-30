@@ -6,10 +6,10 @@ import { logger } from '../../lib/logger.js';
 import { countSenders, upsertSender, type Sender } from './sender.repository.js';
 
 /**
- * Makes sure there is at least one sending mailbox.
+ * Makes sure there are sending mailboxes.
  *  1. Mailboxes listed in SMTP_SENDERS are upserted (source of truth when present).
- *  2. Otherwise, on an empty table, Ethereal test accounts are created once and
- *     stored encrypted, so a fresh clone works with zero SMTP setup.
+ *  2. Otherwise Ethereal test accounts are created until ETHEREAL_AUTO_PROVISION_COUNT
+ *     exist, stored encrypted, so a fresh clone works with zero SMTP setup.
  * A MySQL named lock keeps concurrent boots from provisioning twice.
  */
 export async function bootstrapSenders(): Promise<void> {
@@ -34,10 +34,21 @@ export async function bootstrapSenders(): Promise<void> {
       return;
     }
 
-    if ((await countSenders()) > 0 || env.ETHEREAL_AUTO_PROVISION_COUNT === 0) return;
+    // Top up to the configured number of Ethereal mailboxes (idempotent across restarts).
+    const existing = await countSenders();
+    if (existing >= env.ETHEREAL_AUTO_PROVISION_COUNT) return;
 
-    for (let i = 0; i < env.ETHEREAL_AUTO_PROVISION_COUNT; i++) {
+    // Nodemailer caches the first test account per process unless ETHEREAL_CACHE=false is
+    // set before start-up (docker-compose.prod.yml does this). Guard anyway, so a cached
+    // duplicate is reported instead of silently counted as a second sender.
+    const seen = new Set<string>();
+    for (let i = existing; i < env.ETHEREAL_AUTO_PROVISION_COUNT; i++) {
       const account = await nodemailer.createTestAccount();
+      if (seen.has(account.user)) {
+        logger.warn({ email: account.user }, 'Ethereal returned a cached account; set ETHEREAL_CACHE=false to provision several senders');
+        break;
+      }
+      seen.add(account.user);
       await upsertSender({
         email: account.user,
         displayName: `Ethereal Sender ${i + 1}`,
